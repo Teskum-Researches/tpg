@@ -21,12 +21,29 @@ typedef enum {
 } Action;
 
 typedef struct {
+    int major;
+    int minor;
+    int patch;
+} Version;
+
+typedef struct _Package Package;
+
+struct _Package {
+    char name[64];
+    Version version;
+    char author[64];
+
+    Package **dependencies;
+    int dependency_count;
+};
+
+typedef struct {
     Action action;
 
-    int force;
-    int yes;
+    bool force;
+    bool yes;
 
-    char *packages[MAX_PACKAGES];
+    Package packages[MAX_PACKAGES];
     int count;
 } CommandArgs;
 
@@ -34,8 +51,8 @@ int main(int argc, char *argv[]);
 int install_package(CommandArgs);
 int remove_package(CommandArgs);
 CommandArgs parse_action(int argc, char *argv[]);
-bool package_istalled(char *pkgname);
-bool register_package(char *pkgname);
-bool unregister_package(char *pkgname);
+bool package_installed(Package package);
+bool register_package(Package package);
+bool unregister_package(Package package);
 
 #endif
