@@ -1,3 +1,6 @@
+#ifndef TPG_H
+#define TPG_H
+
 #include <stdbool.h>
 
 /*
@@ -25,3 +28,5 @@ int install(InstallArgs);
 InstallArgs parse_install(int argc, char *argv[]);
 bool package_istalled(char *pkgname);
 bool register_package(char *pkgname);
+
+#endif
