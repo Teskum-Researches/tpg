@@ -1,6 +1,6 @@
-# tpg - Tiny Package Manager
+# tpkg - Tiny Package Manager
 
-tpg is a minimal package manager written in C for learning purposes.
+tpkg is a minimal package manager written in C for learning purposes.
 
 ## Status
 
